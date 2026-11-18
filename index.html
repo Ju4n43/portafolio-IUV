@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MI Pagina</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div id="progreso"></div>
+    <header>
+        <nav>
+            <span class="logo">Juan Pablo</span>
+            <a href="#inicio">Inicio</a>
+            <a href="#temas">Temas</a>
+            <a href="#sobremi">Sobre mi</a>
+            <a href="#contacto">Contactanos</a>
+        </nav>
+    </header>
+    <main>
+        <div class="orbe o3"></div>
+        <div class="orbe o4"></div>
+        <div class="orbe o5"></div>
+        <section id="inicio" class="hero">
+            <div class="orbe o1"></div>
+            <div class="orbe o2"></div>
+            <span class="etiqueta">Portafolio de Clase</span>
+            <h1>Aprendi a <span class="grad" id="escritura"></span><span class="cursor"></span></h1>
+            <p class="lead">Un portafolio hecho con código, curiosidad y mucho ensayo y error.😵‍💫</p>
+            <a class="btn" href="#temas">Ver los Temas</a>
+            <div class="chips">
+                <span class="chip"><b data-meta="6">0</b> temas</span>
+            </div>
+        </section>
+        <div class="rejilla" id="temas"> 
+            <section class="tarjeta" data-detalle="Texto largo de prueba tema 1">
+                <h2>Tema 1</h2>
+                <p>aqui va la explicacion del tema</p>
+            </section>
+            <section class="tarjeta" data-detalle="Este es un texto de prueba bastante largo para ver cómo se comporta la ventana cuando hay mucho contenido. Aquí normalmente iría la explicación completa del tema: qué es, para qué sirve y un ejemplo de cómo se usa. También se puede contar qué fue lo más difícil de aprender y cómo se resolvió. Lo importante ahora es comprobar si la ventana crece demasiado, si el texto se sale de la pantalla o si se puede leer cómodamente en un computador y en un celular. Si todo se ve bien, este diseño servirá cuando pongamos los textos reales, que seguramente serán de este tamaño o incluso más largos que este párrafo de relleno.">
+                <h2>Tema 2</h2>
+                <p>aqui va la explicacion del tema</p>
+            </section>
+            <section class="tarjeta" data-detalle="Texto largo de prueba tema 3">
+                <h2>Tema 3</h2>
+                <p>aqui va la explicacion del tema</p>
+            </section>
+            <section class="tarjeta" data-detalle="Texto largo de prueba tema 4">
+                <h2>Tema 4</h2>
+                <p>aqui va la explicacion del tema</p>
+            </section>
+            <section class="tarjeta" data-detalle="Texto largo de prueba tema 5">
+                <h2>Tema 5</h2>
+                <p>aqui va la explicacion del tema</p>
+            </section>
+            <section class="tarjeta" data-detalle="Texto largo de prueba tema 6">
+                <h2>Tema 6</h2>
+                <p>aqui va la explicacion del tema</p>
+            </section>
+        </div>
+
+        <section id="sobremi">
+            <div class="imagen reveal"></div>
+            <div class="detalle reveal">
+                <h2>Informacion sobre nosotros</h2>
+                <p>descripcion de nosotros</p>
+                <button class="btn" id="btnConsejo">DAME UN CONSEJO</button>
+                <p id="consejo">Toca el boton para ver un consejo</p>
+            </div>
+        </section>
+
+        <section id="contacto" class="reveal">
+            <div class="informacion">
+                <h2>Contactanos</h2>
+                <p>correo electronico</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>© 2026 Juan Pablo Tavera y Jhon Anderson Vargas</p>
+    </footer>
+    <dialog id="ventana">
+        <h3 id="vTitulo"></h3>
+        <p id="vTexto"></p>
+        <button id="cerrar">Cerrar</button>
+    </dialog>
+    <script src="script.js"></script>
+</body>
+</html>
