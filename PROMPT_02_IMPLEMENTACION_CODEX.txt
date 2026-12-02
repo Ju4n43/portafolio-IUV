@@ -1,0 +1,26 @@
+Usa AGENTS.md como instrucciones permanentes y CONTENIDO_PORTAFOLIO.md como fuente de contenido aprobada para esta implementación.
+
+Ahora sí autorizo implementar el portafolio de cinco módulos en el proyecto existente, respetando el plan acordado en la auditoría.
+
+Condiciones:
+- Trabaja en el Worktree o rama de trabajo, nunca directamente en main.
+- Conserva la identidad visual existente: fondo oscuro, azul/violeta, Inter, Space Grotesk, navegación translúcida, tarjetas y animaciones.
+- Mantén HTML, CSS y JavaScript nativos y la compatibilidad con GitHub Pages.
+- Reemplaza el contenido de prueba por los cinco módulos del documento maestro.
+- Mantén el contenido compacto: descripción, aprendizajes, síntesis, dos reflexiones, evidencia principal y referencias.
+- Cuando aparezcan autores/integrantes, identifica siempre a Jhon Anderson Vargas y Juan Pablo Tavera.
+- Reutiliza las interacciones existentes cuando sea razonable. Si el modal actual no permite mostrar contenido semántico y breve, ajústalo de forma accesible sin perder animaciones ni funcionalidades útiles.
+- Actualiza el contador a cinco módulos y sincroniza los enlaces/IDs de navegación con las secciones reales.
+- No inventes correos, biografías, estadísticas, evidencias ni actividades.
+- Añade enlaces externos con atributos de seguridad adecuados. Los videos no deben reproducirse automáticamente.
+- Garantiza diseño responsive, navegación por teclado, foco visible, cierre del modal con Escape y respeto a prefers-reduced-motion.
+
+Antes de terminar:
+1. Revisa el diff completo.
+2. Valida la sintaxis de JavaScript.
+3. Comprueba que no queden enlaces internos rotos, IDs duplicados ni selectores apuntando a elementos inexistentes.
+4. Comprueba la ruta de assets y enlaces para GitHub Pages bajo /portafolio-IUV/.
+5. Si es posible, abre una vista local y revisa escritorio y móvil.
+6. Informa qué archivos modificaste, qué verificaciones ejecutaste, qué quedó sin verificar y cómo puedo revisar el resultado.
+
+No hagas push ni publiques en GitHub Pages. Espera mi autorización para cualquier publicación.

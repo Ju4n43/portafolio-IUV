@@ -1,0 +1,22 @@
+Quiero trabajar sobre mi proyecto existente de portafolio web de Inserción a la Vida Universitaria.
+
+Antes de modificar nada:
+1. Lee completo el archivo AGENTS.md.
+2. Lee CONTENIDO_PORTAFOLIO.md.
+3. Inspecciona todos los archivos del repositorio, especialmente index.html, style.css y script.js.
+4. Comprueba el estado de Git, la rama actual y si existen cambios locales sin guardar.
+5. Confirma cómo se publica el proyecto en GitHub Pages y si hay recursos adicionales.
+6. Compara el proyecto real con las instrucciones y el documento de contenido.
+
+IMPORTANTE: en esta primera tarea NO modifiques, crees, elimines, renombres ni sobrescribas ningún archivo. No hagas commits, push ni publicaciones.
+
+Quiero un informe breve y claro que incluya:
+- La arquitectura actual de la página.
+- Las funciones que deben preservarse.
+- Las diferencias entre el contenido de prueba actual y el portafolio de cinco módulos.
+- La propuesta de estructura visual, reutilizando la identidad actual azul/violeta y el patrón de tarjetas/modal.
+- Los archivos que sería necesario modificar y por qué.
+- Los riesgos técnicos que detectes, incluidos responsive, navegación, diálogo y enlaces.
+- Las pruebas que propones ejecutar después de implementar.
+
+No comiences la implementación hasta que yo la autorice expresamente. Si encuentras diferencias entre CONTENIDO_PORTAFOLIO.md y las fuentes del proyecto, repórtalas; no inventes ni completes información por tu cuenta.
