@@ -1,119 +1,152 @@
+document.documentElement.classList.add("js");
+
 const tarjetas = document.querySelectorAll(".tarjeta");
+const enlacesNav = document.querySelectorAll("nav [data-nav]");
+const seccionesNav = document.querySelectorAll("[data-seccion-nav]");
+const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const observador = new IntersectionObserver ((entradas) => {
-    entradas.forEach((entrada) => {
-        if (entrada.isIntersecting) {
-            entrada.target.classList.add("visible");
-            setTimeout(() => {
-                entrada.target.classList.add("listo");
-            }, 2500);
-        }
-    });
-});
+if ("IntersectionObserver" in window) {
+    const observadorAparicion = new IntersectionObserver((entradas, observador) => {
+        entradas.forEach((entrada) => {
+            if (entrada.isIntersecting) {
+                entrada.target.classList.add("visible");
+                observador.unobserve(entrada.target);
+            }
+        });
+    }, { threshold: 0.12 });
 
-tarjetas.forEach((t) => observador.observe(t));
-document.querySelectorAll(".reveal").forEach((el) => observador.observe(el));
+    document.querySelectorAll(".reveal, .tarjeta").forEach((elemento) => observadorAparicion.observe(elemento));
 
-const palabras = ["Programar.", "Resolver problemas", "Crear cosas nuevas"];
-const caja = document.getElementById("escritura");
-let indicePalabra = 0;
-let letras = 0;
-let borrando = false;
+    const observadorSecciones = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+            if (!entrada.isIntersecting) return;
+            enlacesNav.forEach((enlace) => {
+                const activo = enlace.getAttribute("href") === "#" + entrada.target.id;
+                enlace.classList.toggle("activo", activo);
+                if (activo) enlace.setAttribute("aria-current", "location");
+                else enlace.removeAttribute("aria-current");
+            });
+        });
+    }, { rootMargin: "-42% 0px -48% 0px" });
 
-function escribir() {
-    const palabra = palabras[indicePalabra];
-    caja.textContent = palabra.slice(0, letras);
+    seccionesNav.forEach((seccion) => observadorSecciones.observe(seccion));
+} else {
+    document.querySelectorAll(".reveal, .tarjeta").forEach((elemento) => elemento.classList.add("visible"));
+}
 
-    if (!borrando && letras < palabra.length) {
-        letras++;
-        setTimeout(escribir, 90);
-    } else if (!borrando) {
-        borrando = true;
-        setTimeout(escribir, 1400);
-    } else if (letras > 0) {
-        letras--;
-        setTimeout(escribir, 45);
+const cajaEscritura = document.getElementById("escritura");
+const palabras = ["reconocernos.", "organizar el tiempo.", "aprender con intención."];
+
+if (cajaEscritura) {
+    if (movimientoReducido) {
+        cajaEscritura.textContent = palabras[0];
     } else {
-        borrando = false;
-        indicePalabra = (indicePalabra + 1) % palabras.length;
-        setTimeout(escribir, 300);
+        let indicePalabra = 0;
+        let cantidadLetras = 0;
+        let borrando = false;
+
+        function escribir() {
+            const palabra = palabras[indicePalabra];
+            cajaEscritura.textContent = palabra.slice(0, cantidadLetras);
+
+            if (!borrando && cantidadLetras < palabra.length) {
+                cantidadLetras++;
+                window.setTimeout(escribir, 85);
+            } else if (!borrando) {
+                borrando = true;
+                window.setTimeout(escribir, 1500);
+            } else if (cantidadLetras > 0) {
+                cantidadLetras--;
+                window.setTimeout(escribir, 42);
+            } else {
+                borrando = false;
+                indicePalabra = (indicePalabra + 1) % palabras.length;
+                window.setTimeout(escribir, 280);
+            }
+        }
+
+        escribir();
     }
 }
-escribir();
 
-const barra = document.getElementById("progreso");
-
-addEventListener("scroll", () => {
-    const total = document.documentElement.scrollHeight - innerHeight;
-    barra.style.width = (scrollY / total * 100) + "%";
-});
-
-const enlaces = document.querySelectorAll("nav a");
-const secciones = document.querySelectorAll("#inicio, #temas, #sobremi, #contacto");
-
-const obsSecciones = new IntersectionObserver((entradas) => {
-    entradas.forEach((entrada) => {
-        if (entrada.isIntersecting) {
-            console.log("entro", entrada.target.id);
-            enlaces.forEach((a) => {
-                a.classList.toggle("activo", a.getAttribute("href") === "#" + entrada.target.id);
-            });
-        }
-    });
-}, {rootMargin: "-45% 0px -50% 0px" });
-
-secciones.forEach((s) => obsSecciones.observe(s));
+const barraProgreso = document.getElementById("progreso");
+function actualizarProgreso() {
+    if (!barraProgreso) return;
+    const recorrido = document.documentElement.scrollHeight - window.innerHeight;
+    const porcentaje = recorrido > 0 ? (window.scrollY / recorrido) * 100 : 0;
+    barraProgreso.style.width = Math.min(100, Math.max(0, porcentaje)) + "%";
+}
+window.addEventListener("scroll", actualizarProgreso, { passive: true });
+window.addEventListener("resize", actualizarProgreso);
+actualizarProgreso();
 
 const ventana = document.getElementById("ventana");
+const tituloVentana = document.getElementById("vTitulo");
+const numeroVentana = document.getElementById("dialogNumero");
+const contenidoVentana = document.getElementById("dialogContenido");
+const botonCerrar = document.getElementById("cerrar");
+let disparadorDialogo = null;
 
-tarjetas.forEach((t) => {
-    t.addEventListener("click", () => {
-        document.getElementById("vTitulo").textContent = t.querySelector("h2").textContent;
-        document.getElementById("vTexto").textContent = t.dataset.detalle;
-        ventana.showModal();
-    });
-});
+tarjetas.forEach((tarjeta) => {
+    const botonAbrir = tarjeta.querySelector("[data-abrir-modulo]");
+    const tituloTarjeta = tarjeta.querySelector("h3");
+    const plantilla = tarjeta.querySelector("template");
 
-document.getElementById("cerrar").addEventListener("click", () => ventana.close())
-
-ventana.addEventListener("click", (e) => {
-    if(e.target === ventana) {
-        ventana.close();
+    if (botonAbrir && tituloTarjeta && plantilla && ventana && tituloVentana && numeroVentana && contenidoVentana) {
+        botonAbrir.setAttribute("aria-label", "Abrir módulo " + tarjeta.dataset.modulo + ": " + tituloTarjeta.textContent.trim());
+        botonAbrir.addEventListener("click", () => {
+            tituloVentana.textContent = tituloTarjeta.textContent.trim();
+            numeroVentana.textContent = "Módulo " + String(tarjeta.dataset.modulo).padStart(2, "0");
+            contenidoVentana.replaceChildren(plantilla.content.cloneNode(true));
+            disparadorDialogo = botonAbrir;
+            ventana.showModal();
+        });
     }
-});
 
-tarjetas.forEach((t) => {
-    t.addEventListener("mousemove", (e) => {
-        const r = t.getBoundingClientRect();
-        t.style.setProperty("--x", (e.clientX - r.left) + "px");
-        t.style.setProperty("--y", (e.clientY - r.top) + "px");
+    tarjeta.addEventListener("pointermove", (evento) => {
+        if (evento.pointerType !== "mouse") return;
+        const limites = tarjeta.getBoundingClientRect();
+        tarjeta.style.setProperty("--x", (evento.clientX - limites.left) + "px");
+        tarjeta.style.setProperty("--y", (evento.clientY - limites.top) + "px");
     });
 });
 
-document.querySelectorAll("[data-meta]").forEach((el) => {
-    const meta = +el.dataset.meta;
-    let n = 0;
-    const t = setInterval(() => {
-        n++;
-        el.textContent = n;
-        if (n >= meta) clearInterval(t);
+if (ventana && botonCerrar) botonCerrar.addEventListener("click", () => ventana.close());
+if (ventana) {
+    ventana.addEventListener("close", () => {
+        if (disparadorDialogo && disparadorDialogo.isConnected) disparadorDialogo.focus();
+    });
+}
+
+document.querySelectorAll("[data-meta]").forEach((elemento) => {
+    const meta = Number(elemento.dataset.meta);
+    if (!Number.isFinite(meta)) return;
+    if (movimientoReducido) {
+        elemento.textContent = String(meta);
+        return;
+    }
+    let actual = 0;
+    const intervalo = window.setInterval(() => {
+        actual++;
+        elemento.textContent = String(actual);
+        if (actual >= meta) window.clearInterval(intervalo);
     }, 220);
 });
 
 const consejos = [
-    "Organiza tu semana el domingo: verlo todo junto reduce el estrés.👌",
-    "Pregunta sin pena: casi siempre alguien más tiene la misma duda.🤨",
-    "Descansar bien rinde más que estudiar de madrugada.😴",
-    "Guarda los contactos de tus compañeros desde la primera semana: un grupo de estudio cambia todo.🫸🫷",
-    "Si no entiendes un tema, intenta explicárselo a alguien más: así descubres qué te falta.🤷‍♂️",
-    "Aprovecha las horas de atención de los profesores: casi nadie las usa y sirven muchísimo.😁",
-    "Empieza los trabajos temprano, aunque sea con un borrador malo: arreglarlo es más fácil que empezarlo.💯",
-    "No te compares con los demás: cada quien llega a la universidad con una base distinta.😺"
+    "Divide las tareas en etapas y estima el tiempo que requiere cada una.",
+    "Prueba recordar lo aprendido sin mirar los apuntes y luego comprueba tu respuesta.",
+    "Distribuye los repasos en el tiempo y reserva momentos para descansar.",
+    "Reconoce lo que sientes antes de responder; una pausa puede ayudarte a ordenar la respuesta.",
+    "Identifica las causas de la presión y considera buscar apoyo cuando lo necesites.",
+    "Consulta las dependencias y recursos institucionales adecuados para cada trámite o necesidad."
 ];
-const btnConsejo = document.getElementById("btnConsejo");
+const botonConsejo = document.getElementById("btnConsejo");
 const textoConsejo = document.getElementById("consejo");
 
-btnConsejo.addEventListener("click", () => {
-    const i = Math.floor(Math.random() * consejos.length);
-    textoConsejo.textContent = consejos[i];
-});
+if (botonConsejo && textoConsejo) {
+    botonConsejo.addEventListener("click", () => {
+        const indice = Math.floor(Math.random() * consejos.length);
+        textoConsejo.textContent = consejos[indice];
+    });
+}

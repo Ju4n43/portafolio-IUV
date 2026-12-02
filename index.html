@@ -3,89 +3,288 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MI Pagina</title>
+    <meta name="theme-color" content="#0a0c12">
+    <meta name="description" content="Portafolio de Inserción a la Vida Universitaria de Jhon Anderson Vargas y Juan Pablo Tavera, estudiantes de Tecnología en Desarrollo de Software en la Universidad del Valle, sede Yumbo.">
+    <title>Portafolio IUV | Inserción a la Vida Universitaria</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div id="progreso"></div>
-    <header>
-        <nav>
-            <span class="logo">Juan Pablo</span>
-            <a href="#inicio">Inicio</a>
-            <a href="#temas">Temas</a>
-            <a href="#sobremi">Sobre mi</a>
-            <a href="#contacto">Contactanos</a>
+    <div id="progreso" aria-hidden="true"></div>
+    <header class="site-header">
+        <nav aria-label="Navegación principal">
+            <a class="logo" href="#inicio" aria-label="Portafolio IUV, ir al inicio">IUV<span>.</span></a>
+            <a data-nav href="#inicio" aria-current="location">Inicio</a>
+            <a data-nav href="#modulos">Módulos</a>
+            <a data-nav href="#equipo">Sobre el proyecto</a>
         </nav>
     </header>
+
     <main>
-        <div class="orbe o3"></div>
-        <div class="orbe o4"></div>
-        <div class="orbe o5"></div>
-        <section id="inicio" class="hero">
-            <div class="orbe o1"></div>
-            <div class="orbe o2"></div>
-            <span class="etiqueta">Portafolio de Clase</span>
-            <h1>Aprendi a <span class="grad" id="escritura"></span><span class="cursor"></span></h1>
-            <p class="lead">Un portafolio hecho con código, curiosidad y mucho ensayo y error.😵‍💫</p>
-            <a class="btn" href="#temas">Ver los Temas</a>
-            <div class="chips">
-                <span class="chip"><b data-meta="6">0</b> temas</span>
-            </div>
-        </section>
-        <div class="rejilla" id="temas"> 
-            <section class="tarjeta" data-detalle="Texto largo de prueba tema 1">
-                <h2>Tema 1</h2>
-                <p>aqui va la explicacion del tema</p>
-            </section>
-            <section class="tarjeta" data-detalle="Este es un texto de prueba bastante largo para ver cómo se comporta la ventana cuando hay mucho contenido. Aquí normalmente iría la explicación completa del tema: qué es, para qué sirve y un ejemplo de cómo se usa. También se puede contar qué fue lo más difícil de aprender y cómo se resolvió. Lo importante ahora es comprobar si la ventana crece demasiado, si el texto se sale de la pantalla o si se puede leer cómodamente en un computador y en un celular. Si todo se ve bien, este diseño servirá cuando pongamos los textos reales, que seguramente serán de este tamaño o incluso más largos que este párrafo de relleno.">
-                <h2>Tema 2</h2>
-                <p>aqui va la explicacion del tema</p>
-            </section>
-            <section class="tarjeta" data-detalle="Texto largo de prueba tema 3">
-                <h2>Tema 3</h2>
-                <p>aqui va la explicacion del tema</p>
-            </section>
-            <section class="tarjeta" data-detalle="Texto largo de prueba tema 4">
-                <h2>Tema 4</h2>
-                <p>aqui va la explicacion del tema</p>
-            </section>
-            <section class="tarjeta" data-detalle="Texto largo de prueba tema 5">
-                <h2>Tema 5</h2>
-                <p>aqui va la explicacion del tema</p>
-            </section>
-            <section class="tarjeta" data-detalle="Texto largo de prueba tema 6">
-                <h2>Tema 6</h2>
-                <p>aqui va la explicacion del tema</p>
-            </section>
-        </div>
+        <div class="orbe o3" aria-hidden="true"></div>
+        <div class="orbe o4" aria-hidden="true"></div>
+        <div class="orbe o5" aria-hidden="true"></div>
 
-        <section id="sobremi">
-            <div class="imagen reveal"></div>
-            <div class="detalle reveal">
-                <h2>Informacion sobre nosotros</h2>
-                <p>descripcion de nosotros</p>
-                <button class="btn" id="btnConsejo">DAME UN CONSEJO</button>
-                <p id="consejo">Toca el boton para ver un consejo</p>
+        <section id="inicio" class="hero" data-seccion-nav>
+            <div class="orbe o1" aria-hidden="true"></div>
+            <div class="orbe o2" aria-hidden="true"></div>
+            <span class="etiqueta">Portafolio de asignatura</span>
+            <p class="hero__curso">Inserción a la Vida Universitaria</p>
+            <h1>Aprender también es <span class="grad" id="escritura" aria-label="reconocernos"></span><span class="cursor" aria-hidden="true"></span></h1>
+            <p class="lead">Cinco módulos sobre emociones, bienestar, tiempo, estudio y vida universitaria.</p>
+            <p class="hero__programa">Tecnología en Desarrollo de Software · Universidad del Valle, sede Yumbo</p>
+            <p class="hero__autores">Jhon Anderson Vargas y Juan Pablo Tavera</p>
+            <a class="btn" href="#modulos">Explorar los módulos</a>
+            <div class="chips" aria-label="Cantidad de módulos">
+                <span class="chip"><b data-meta="5">0</b> módulos</span>
             </div>
         </section>
 
-        <section id="contacto" class="reveal">
-            <div class="informacion">
-                <h2>Contactanos</h2>
-                <p>correo electronico</p>
+        <section id="modulos" class="seccion-modulos" data-seccion-nav aria-labelledby="modulos-titulo">
+            <div class="seccion-intro reveal">
+                <span class="eyebrow">Recorrido de aprendizaje</span>
+                <h2 id="modulos-titulo">Cinco módulos, una vida universitaria</h2>
+                <p>Abre cada tarjeta para consultar aprendizajes, reflexiones y recursos.</p>
+            </div>
+            <div class="rejilla">
+                <article class="tarjeta" data-modulo="1">
+                    <span class="tarjeta__numero">MÓDULO 01</span>
+                    <h3>Mi Perfil Pro: Arquitectura de las emociones</h3>
+                    <p>Reconocer emociones, sensaciones y respuestas también hace parte de la formación profesional.</p>
+                    <button class="tarjeta__accion" type="button" data-abrir-modulo aria-haspopup="dialog" aria-controls="ventana">Ver aprendizajes <span aria-hidden="true">↗</span></button>
+                    <template>
+                        <section class="detalle-bloque">
+                            <h3>Descripción</h3>
+                            <p>Reconocer las emociones y los sentimientos, observar su relación con el cuerpo, los pensamientos y el comportamiento, y comprender el lugar del autoconocimiento en la formación profesional.</p>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Aprendizajes clave</h3>
+                            <ul>
+                                <li>Diferenciar emoción y sentimiento según la explicación pedagógica de la clase.</li>
+                                <li>Relacionar estímulos, interpretación y respuestas con el comportamiento; reconocer estados emocionales y sensaciones corporales.</li>
+                                <li>Relacionar empatía, ética y comunicación con el aprendizaje y la colaboración.</li>
+                                <li>Usar el semáforo emocional como ejercicio: verde (estoy bien), amarillo (estoy en proceso), rojo (necesito una pausa).</li>
+                            </ul>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Síntesis</h3>
+                            <p>La formación profesional también requiere reconocer las emociones, manejar la frustración y comunicarse con responsabilidad. Las diapositivas usan conceptos de software —como input, procesamiento, manejo de excepciones y debugging— a modo de analogías didácticas, no de equivalencias científicas.</p>
+                        </section>
+                        <section class="detalle-bloque reflexiones">
+                            <h3>Reflexiones</h3>
+                            <div><h4>Jhon Anderson Vargas</h4><p>El módulo relaciona la formación en software con habilidades humanas. Reconocer el estado emocional antes de responder y comunicarse con empatía complementa los conocimientos técnicos y la colaboración.</p></div>
+                            <div><h4>Juan Pablo Tavera</h4><p>Conocer las emociones también forma parte de la vida universitaria. La analogía informática ayudó a relacionar el tema con la carrera; reconocer la frustración, comunicarse y actuar con ética son aprendizajes que acompañan la programación.</p></div>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Evidencia y referencias</h3>
+                            <ul class="enlaces-recursos">
+                                <li>Video compartido en clase: <a href="https://youtu.be/PwdU-pwgvMw?si=pIKmsZ3JCr__6pGt" target="_blank" rel="noopener noreferrer">Maps of Subjective Feelings — YouTube</a>.</li>
+                                <li>Recurso complementario: <a href="https://emotion.utu.fi/maps-of-subjective-feelings/" target="_blank" rel="noopener noreferrer">University of Turku — Maps of Subjective Feelings</a>.</li>
+                                <li>Nummenmaa, L. et al. (2018). <em>Maps of subjective feelings</em>, PNAS, 115(37), 9198–9203. <a href="https://doi.org/10.1073/pnas.1807390115" target="_blank" rel="noopener noreferrer">doi:10.1073/pnas.1807390115</a>.</li>
+                            </ul>
+                        </section>
+                    </template>
+                </article>
+
+                <article class="tarjeta" data-modulo="2">
+                    <span class="tarjeta__numero">MÓDULO 02</span>
+                    <h3>El estrés en la formación</h3>
+                    <p>Comprender el estrés académico y conocer maneras saludables de afrontarlo durante la vida universitaria.</p>
+                    <button class="tarjeta__accion" type="button" data-abrir-modulo aria-haspopup="dialog" aria-controls="ventana">Ver aprendizajes <span aria-hidden="true">↗</span></button>
+                    <template>
+                        <section class="detalle-bloque">
+                            <h3>Descripción</h3>
+                            <p>Comprender el estrés académico, reconocer algunas causas y efectos, y conocer estrategias para afrontarlo de manera saludable.</p>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Aprendizajes clave</h3>
+                            <ul>
+                                <li>Diferenciar eustrés (respuesta adaptativa) y distrés (respuesta desadaptativa).</li>
+                                <li>Reconocer estresores académicos, externos e internos, y posibles efectos físicos, psicológicos y conductuales del estrés prolongado.</li>
+                                <li>Conocer estrategias como organización, descanso, apoyo social, relajación y mindfulness.</li>
+                                <li>Observar que la evasión digital puede dificultar el afrontamiento de las responsabilidades.</li>
+                            </ul>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Síntesis</h3>
+                            <p>Cierta exigencia puede motivar; la presión sostenida puede afectar el bienestar y el rendimiento. Reconocer sus causas y aplicar estrategias de afrontamiento permite responder de forma más consciente.</p>
+                        </section>
+                        <section class="detalle-bloque reflexiones">
+                            <h3>Reflexiones</h3>
+                            <div><h4>Jhon Anderson Vargas</h4><p>La vida universitaria también implica reconocer cómo la presión puede afectar el bienestar. Organizar actividades, descansar y buscar apoyo cuando sea necesario complementa la preparación profesional.</p></div>
+                            <div><h4>Juan Pablo Tavera</h4><p>Identificar a tiempo la presión de evaluaciones, tareas y distracciones ayuda a evitar que las responsabilidades se acumulen. Organizar el estudio, descansar y pedir ayuda son estrategias útiles para hábitos académicos saludables.</p></div>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Evidencia y referencia</h3>
+                            <p>La clase presenta un estudio cuasiexperimental con 39 estudiantes de Bioanálisis de la Universidad del Zulia. El artículo reporta que, tras una intervención de mindfulness, el grupo experimental pasó de nivel medio a bajo de estrés académico. El resultado corresponde a ese estudio y no se generaliza a todos los estudiantes.</p>
+                            <p>Sindas Villasmil, M. J. et al. (2024). <em>Mindfulness y estrés académico en estudiantes universitarios</em>, METANOIA, 10(1), 156–179. <a href="https://doi.org/10.61154/metanoia.v10i1.3286" target="_blank" rel="noopener noreferrer">doi:10.61154/metanoia.v10i1.3286</a>.</p>
+                        </section>
+                    </template>
+                </article>
+
+                <article class="tarjeta" data-modulo="3">
+                    <span class="tarjeta__numero">MÓDULO 03</span>
+                    <h3>Runtime and Scheduling: La arquitectura del tiempo académico</h3>
+                    <p>Estimar el tiempo real de las tareas, elegir cuándo hacerlas y planificar de forma realista.</p>
+                    <button class="tarjeta__accion" type="button" data-abrir-modulo aria-haspopup="dialog" aria-controls="ventana">Ver aprendizajes <span aria-hidden="true">↗</span></button>
+                    <template>
+                        <section class="detalle-bloque">
+                            <h3>Descripción</h3>
+                            <p>Organizar el tiempo universitario, reconocer la procrastinación, establecer objetivos concretos y distribuir las tareas de forma realista.</p>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Aprendizajes clave</h3>
+                            <ul>
+                                <li><strong>Runtime:</strong> tiempo que requiere una tarea, incluidas lectura, búsqueda, desarrollo, revisión y entrega.</li>
+                                <li><strong>Scheduling:</strong> decidir cuándo realizarla considerando clases, descanso, alimentación, desplazamientos y otros compromisos.</li>
+                                <li>Reconocer la procrastinación como una dificultad de autorregulación y priorizar según fechas límite, importancia y concentración.</li>
+                                <li>Definir objetivos concretos y reservar espacios de descanso y recuperación.</li>
+                            </ul>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Síntesis</h3>
+                            <p>Una agenda no garantiza organización: hace falta estimar el tiempo, definir prioridades y ajustar el plan ante imprevistos. Estar ocupado no siempre significa avanzar.</p>
+                        </section>
+                        <section class="detalle-bloque reflexiones">
+                            <h3>Reflexiones</h3>
+                            <div><h4>Jhon Anderson Vargas</h4><p>Runtime ayuda a recordar las distintas etapas y el tiempo que puede requerir una tarea. Las herramientas digitales apoyan, pero la planificación necesita objetivos, prioridades y descanso; esto también aplica a proyectos de software.</p></div>
+                            <div><h4>Juan Pablo Tavera</h4><p>El módulo distingue cuánto necesita una actividad y cuándo realizarla. Objetivos concretos ayudan a avanzar y el descanso también debe formar parte de la planificación.</p></div>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Actividad mencionada en el material</h3>
+                            <p>“Mi semana universitaria: versión beta” y “Optimización del Kernel – La Semana Ideal” son actividades de planificación mencionadas en los materiales de clase.</p>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Fuentes de apoyo</h3>
+                            <ul class="enlaces-recursos">
+                                <li>Steel, P. (2007). <em>The Nature of Procrastination</em>. <a href="https://doi.org/10.1037/0033-2909.133.1.65" target="_blank" rel="noopener noreferrer">doi:10.1037/0033-2909.133.1.65</a>.</li>
+                                <li>Aeon, B. et al. (2021). <em>Does Time Management Work? A Meta-Analysis</em>. <a href="https://doi.org/10.1371/journal.pone.0245066" target="_blank" rel="noopener noreferrer">doi:10.1371/journal.pone.0245066</a>.</li>
+                                <li>Zimmerman, B. J. (2002). <em>Becoming a Self-Regulated Learner</em>. <a href="https://doi.org/10.1207/S15430421TIP4102_2" target="_blank" rel="noopener noreferrer">doi:10.1207/S15430421TIP4102_2</a>.</li>
+                            </ul>
+                        </section>
+                    </template>
+                </article>
+
+                <article class="tarjeta" data-modulo="4">
+                    <span class="tarjeta__numero">MÓDULO 04</span>
+                    <h3>Técnicas de estudio universitario</h3>
+                    <p>Practicar la recuperación, espaciar repasos y comprobar la comprensión con aprendizaje activo.</p>
+                    <button class="tarjeta__accion" type="button" data-abrir-modulo aria-haspopup="dialog" aria-controls="ventana">Ver aprendizajes <span aria-hidden="true">↗</span></button>
+                    <template>
+                        <section class="detalle-bloque">
+                            <h3>Descripción</h3>
+                            <p>Diferenciar el estudio pasivo del aprendizaje activo y usar técnicas para apoyar la comprensión, la recuperación de información y la retención.</p>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Aprendizajes clave</h3>
+                            <ul>
+                                <li><strong>Recuperación activa:</strong> intentar recordar sin consultar apuntes y luego comprobar la respuesta.</li>
+                                <li><strong>Repetición espaciada:</strong> distribuir los repasos a lo largo del tiempo.</li>
+                                <li><strong>Elaboración e intercalado:</strong> relacionar conceptos nuevos y alternar ejercicios o contenidos.</li>
+                                <li><strong>Validación:</strong> comprobar el aprendizaje con preguntas, ejercicios y pruebas.</li>
+                                <li>Usar la inteligencia artificial para obtener pistas y verificar razonamientos, no para reemplazar el propio trabajo.</li>
+                            </ul>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Síntesis</h3>
+                            <p>Releer no garantiza comprender. Aprender requiere recuperar, explicar, aplicar y corregir. El ciclo presentado en clase es planificar, comprender, probar y optimizar.</p>
+                        </section>
+                        <section class="detalle-bloque reflexiones">
+                            <h3>Reflexiones</h3>
+                            <div><h4>Jhon Anderson Vargas</h4><p>La recuperación activa permite comprobar qué se puede recordar y aplicar sin depender de los apuntes. La inteligencia artificial puede apoyar dudas y razonamientos, mientras el estudiante realiza su propio trabajo.</p></div>
+                            <div><h4>Juan Pablo Tavera</h4><p>La recuperación activa y la repetición espaciada ofrecen formas de estudiar más allá de releer. La inteligencia artificial puede facilitar la comprensión si también se construyen respuestas propias.</p></div>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Evidencia y referencia</h3>
+                            <p>La presentación cita un experimento con 108 participantes bilingües que aprendieron 60 pares de palabras. Comparó recuperación activa y reestudio en rondas de tres y cuatro; el artículo informa una ventaja de la recuperación activa en las pruebas de ese experimento, no una garantía para cualquier materia.</p>
+                            <p>Huang, S. et al. (2025). <em>The Moderating Role of Learning Rounds</em>. Behavioral Sciences, 15(11), 1540. <a href="https://doi.org/10.3390/bs15111540" target="_blank" rel="noopener noreferrer">doi:10.3390/bs15111540</a>.</p>
+                        </section>
+                    </template>
+                </article>
+
+                <article class="tarjeta" data-modulo="5">
+                    <span class="tarjeta__numero">MÓDULO 05</span>
+                    <h3>El ecosistema Univalle</h3>
+                    <p>Conocer dependencias, recursos, servicios y oportunidades que acompañan la vida universitaria.</p>
+                    <button class="tarjeta__accion" type="button" data-abrir-modulo aria-haspopup="dialog" aria-controls="ventana">Ver aprendizajes <span aria-hidden="true">↗</span></button>
+                    <template>
+                        <section class="detalle-bloque">
+                            <h3>Descripción</h3>
+                            <p>Conocer la organización académico-administrativa de la Universidad del Valle, sus dependencias, recursos, servicios y oportunidades de formación y participación.</p>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Aprendizajes clave</h3>
+                            <ul>
+                                <li>Distinguir trámites centralizados de los que se atienden en la sede Yumbo e identificar Secretaría Académica y Registro Académico según el trámite.</li>
+                                <li>Conocer bibliotecas físicas y recursos digitales, incluido el catálogo OPAC.</li>
+                                <li>Reconocer servicios de Bienestar Universitario en salud, cultura, recreación, deporte y desarrollo humano.</li>
+                                <li>Identificar oportunidades de proyección social, prácticas, pasantías, emprendimiento, educación continua y redes de egresados.</li>
+                                <li>Consultar los derechos, deberes y reglamentos institucionales.</li>
+                            </ul>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Síntesis</h3>
+                            <p>La universidad también es una comunidad con dependencias, recursos y servicios que apoyan la formación. Saber dónde consultar y a quién acudir fortalece la autonomía y la participación.</p>
+                        </section>
+                        <section class="detalle-bloque reflexiones">
+                            <h3>Reflexiones</h3>
+                            <div><h4>Jhon Anderson Vargas</h4><p>Conocer dependencias, bienestar y oportunidades de proyección social puede ayudar a desenvolverse con autonomía. Estos recursos complementan la formación técnica.</p></div>
+                            <div><h4>Juan Pablo Tavera</h4><p>Identificar dónde realizar trámites, consultar materiales y buscar apoyo permite aprovechar los recursos universitarios. La experiencia también incluye oportunidades más allá de asistir a clase.</p></div>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Video compartido en clase</h3>
+                            <p><a href="https://youtu.be/HRlvSRrgEfw?si=utUwx6o7D9z37DT5" target="_blank" rel="noopener noreferrer">Univalle, la institución de educación superior de los vallecaucanos — YouTube</a>.</p>
+                        </section>
+                        <section class="detalle-bloque">
+                            <h3>Recursos institucionales</h3>
+                            <p class="nota-recurso">Consulta los sitios institucionales para verificar la vigencia de trámites, requisitos, valores y plazos.</p>
+                            <ul class="enlaces-recursos">
+                                <li><a href="https://yumbo.univalle.edu.co/la-sede/dependencias/secretaria-academica/secretaria-academica-equipo-trabajo" target="_blank" rel="noopener noreferrer">Secretaría Académica — Sede Yumbo</a>.</li>
+                                <li><a href="https://biblioteca.univalle.edu.co/servicios" target="_blank" rel="noopener noreferrer">Sistema de Bibliotecas — Servicios</a>.</li>
+                                <li><a href="https://yumbo.univalle.edu.co/bienestar/bienestar-informacion-general/bienestar-informacion-general-inicio" target="_blank" rel="noopener noreferrer">Bienestar Universitario — Sede Yumbo</a>.</li>
+                                <li><a href="https://yumbo.univalle.edu.co/la-sede/dependencias/proyec-social-extencion/proyec-social-extencion-pract-pasantias" target="_blank" rel="noopener noreferrer">Prácticas y pasantías — Sede Yumbo</a>.</li>
+                                <li><a href="https://secretariageneral.univalle.edu.co/reglamento-estudiantil-pregrado" target="_blank" rel="noopener noreferrer">Reglamento estudiantil de pregrado</a>.</li>
+                            </ul>
+                        </section>
+                    </template>
+                </article>
+            </div>
+        </section>
+
+        <section id="equipo" class="seccion-equipo" data-seccion-nav aria-labelledby="equipo-titulo">
+            <div class="equipo-panel reveal">
+                <div>
+                    <span class="eyebrow">Sobre el proyecto</span>
+                    <h2 id="equipo-titulo">Un portafolio para recorrer la vida universitaria</h2>
+                    <p>Este sitio reúne síntesis, reflexiones y recursos de cinco módulos de Inserción a la Vida Universitaria.</p>
+                    <p class="equipo__autores">Jhon Anderson Vargas y Juan Pablo Tavera</p>
+                </div>
+                <aside class="consejo" aria-labelledby="consejo-titulo">
+                    <span class="consejo__icono" aria-hidden="true">✳</span>
+                    <h3 id="consejo-titulo">Idea para llevar</h3>
+                    <p id="consejo" aria-live="polite">Explora los módulos y prueba una estrategia a la vez.</p>
+                    <button class="btn btn--secundario" id="btnConsejo" type="button">Dame otra idea</button>
+                </aside>
             </div>
         </section>
     </main>
+
     <footer>
-        <p>© 2026 Juan Pablo Tavera y Jhon Anderson Vargas</p>
+        <p>Inserción a la Vida Universitaria · Tecnología en Desarrollo de Software · Universidad del Valle, sede Yumbo</p>
+        <p>Jhon Anderson Vargas y Juan Pablo Tavera · © 2026</p>
     </footer>
-    <dialog id="ventana">
-        <h3 id="vTitulo"></h3>
-        <p id="vTexto"></p>
-        <button id="cerrar">Cerrar</button>
+
+    <dialog id="ventana" aria-labelledby="vTitulo">
+        <div class="dialog-header">
+            <div>
+                <span id="dialogNumero" class="eyebrow"></span>
+                <h2 id="vTitulo"></h2>
+            </div>
+            <button class="dialog-cerrar" id="cerrar" type="button" aria-label="Cerrar detalles del módulo">×</button>
+        </div>
+        <div id="dialogContenido" class="dialog-contenido"></div>
     </dialog>
     <script src="script.js"></script>
 </body>
